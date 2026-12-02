@@ -29,6 +29,7 @@ for i in $(seq 1 90); do
 done
 if [ -z "$URL" ]; then echo "tunnel manzili olinmadi:"; cat tunnel.log; kill "$AGENT" 2>/dev/null; exit 1; fi
 echo "SANDBOX_URL=$URL"
+echo "::notice title=SANDBOX_URL::SANDBOX_URL=$URL"
 echo "SANDBOX_READY os=${SANDBOX_MODE:-?}"
 wait "$AGENT"
 echo "SANDBOX_STOPPED"
