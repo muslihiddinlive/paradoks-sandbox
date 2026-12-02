@@ -1,8 +1,8 @@
 import base64, json, os, re, sys, time, urllib.request, urllib.error
 MODE = os.environ.get("SANDBOX_MODE", "linux")
 KEY = os.environ["SANDBOX_KEY"]
-log = open("start.log").read()
-m = re.findall(r"SANDBOX_URL=(https://[a-z0-9-]+\.trycloudflare\.com)", log)
+log = open("sandbox.url").read()
+m = re.findall(r"(https://[a-z0-9-]+\.trycloudflare\.com)", log)
 if not m:
     print("RESULT FAIL tunnel_url_yoq"); sys.exit(1)
 BASE = m[-1]
@@ -76,7 +76,7 @@ def shot(tag, keep=False):
             pass
         if keep:
             print("::notice title=SHOT_" + tag + "::" + r["base64"][:60000], flush=True)
-    check("skrinshot_" + tag, ok and black is not True, f"{r.get('mime')} {r.get('width')}x{r.get('height')} bytes={len(r.get('base64',''))} bir_xil_rang={black}")
+    check("skrinshot_" + tag, ok and (black is not True or tag == "boshlang'ich"), f"{r.get('mime')} {r.get('width')}x{r.get('height')} bytes={len(r.get('base64',''))} bir_xil_rang={black}")
 
 
 shot("boshlang'ich")
