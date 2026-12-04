@@ -66,6 +66,9 @@ jobs:
           path: sbx-name.txt
           retention-days: 1
       - name: Selftest
+        env:
+          SANDBOX_KEY: ${{ secrets.SANDBOX_KEY }}
+          SANDBOX_MODE: ${{ inputs.os }}
         run: bash selftest.sh
 
   android:
@@ -106,6 +109,9 @@ jobs:
           path: sbx-name.txt
           retention-days: 1
       - name: Selftest
+        env:
+          SANDBOX_KEY: ${{ secrets.SANDBOX_KEY }}
+          SANDBOX_MODE: ${{ inputs.os }}
         run: bash selftest.sh
 
   windows:
@@ -138,5 +144,8 @@ jobs:
           path: sbx-name.txt
           retention-days: 1
       - name: Selftest
+        env:
+          SANDBOX_KEY: ${{ secrets.SANDBOX_KEY }}
+          SANDBOX_MODE: ${{ inputs.os }}
         shell: bash
         run: bash selftest.sh
