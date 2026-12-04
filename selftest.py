@@ -2,7 +2,7 @@ import base64, json, os, re, sys, time, urllib.request, urllib.error
 MODE = os.environ.get("SANDBOX_MODE", "linux")
 KEY = os.environ["SANDBOX_KEY"]
 log = open("sandbox.url").read()
-m = re.findall(r"(https://[a-z0-9-]+\.trycloudflare\.com)", log)
+m = re.findall(r"(https://[a-z0-9-]+\.(?:trycloudflare\.com|lhr\.life))", log)
 if not m:
     print("RESULT FAIL tunnel_url_yoq"); sys.exit(1)
 BASE = m[-1]
